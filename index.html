@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://apis.google.com; style-src 'self'; img-src data:; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; frame-src https://sarang-applications.firebaseapp.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://apis.google.com; style-src 'self'; font-src 'self'; worker-src 'self'; img-src data: blob:; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; frame-src https://sarang-applications.firebaseapp.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
@@ -15,35 +15,26 @@
 <div id="gate"><div class="gate">
 <h1>Private page</h1>
 <p id="note" role="status">Loading</p>
-<button id="in" hidden>Sign in with Google</button>
-<button id="first" hidden>Update data</button>
-<button id="again" hidden>Try again</button>
-<button class="out" id="leave" hidden>Sign out</button>
+<button class="btn main" id="in" hidden>Sign in with Google</button>
+<button class="btn main" id="first" hidden>Import data</button>
+<button class="btn main" id="again" hidden>Try again</button>
+<button class="btn out" id="leave" hidden>Sign out</button>
 </div></div>
-<main id="app" hidden>
-<header><div><h1>Applications</h1><p class="mut" id="asof"></p></div><div class="acts"><button id="update">Update data</button><button class="out">Sign out</button></div></header>
-<section aria-label="Analytics">
-<div class="kpis" id="kpis"></div>
-<div class="charts" id="charts"></div>
-</section>
-<nav id="links" aria-label="Pages"></nav>
-<section id="soonBox"><h2>Deadlines ahead</h2><ul class="rows" id="soon"></ul></section>
-<section>
-<h2 id="tiles-h">All applications</h2>
-<div class="filters">
-<label class="q">Search<input id="q" type="search" placeholder="Name, person, answer, note"></label>
-<label>Status<select id="status"></select></label>
-<label>Type<select id="type"></select></label>
-<label>Referral<select id="referral"></select></label>
-<label>Order<select id="order"><option value="new">Newest submitted</option><option value="deadline">Next deadline</option><option value="name">Name</option></select></label>
+<div id="app" hidden>
+<a class="skip" href="#page">Skip to content</a>
+<header class="bar">
+<a class="home" href="#/">Applications</a>
+<label class="find"><span class="sr">Search company, role, person or any text</span><input class="field" id="q" type="search" placeholder="Search company, role, person or any text" autocomplete="off"></label>
+<button class="btn main" id="new">Add application</button>
+<details class="menu" id="menu"><summary class="btn">Menu</summary><div id="menuList"></div></details>
+</header>
+<nav class="sections" aria-label="Main"><a href="#/">Overview</a><a href="#/applications">Applications</a><a href="#/people">People</a><a href="#/calendar">Calendar</a></nav>
+<p id="busy" role="status" hidden></p>
+<main id="page" tabindex="-1"></main>
 </div>
-<p class="mut count"><span id="count" role="status"></span> <button id="clear" hidden>Clear filters</button></p>
-<div class="tiles" id="tiles"></div>
-<button id="more" hidden>Show more</button>
-</section>
-<section><h2>History</h2><div id="history"></div><button id="older" hidden>Show older</button></section>
-</main>
-<input id="file" type="file" accept=".json,application/json" hidden aria-label="Data file">
+<dialog id="box" aria-labelledby="boxTitle"><div class="top"><h2 id="boxTitle"></h2><button class="btn" id="boxClose">Close</button></div><div id="boxBody"></div></dialog>
+<div id="toast" role="status"></div>
+<input id="file" type="file" multiple hidden aria-label="Data file">
 <noscript>This page needs JavaScript.</noscript>
 <script type="module" src="app.js"></script>
 </body>
