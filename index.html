@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<title>Sign in</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="gate"><div class="gate">
+<h1>Private page</h1>
+<p id="note" role="status">Loading</p>
+<button id="in" hidden>Sign in with Google</button>
+<button id="first" hidden>Update data</button>
+<button id="again" hidden>Try again</button>
+<button class="out" id="leave" hidden>Sign out</button>
+</div></div>
+<main id="app" hidden>
+<header><div><h1>Applications</h1><p class="mut" id="asof"></p></div><div class="acts"><button id="update">Update data</button><button class="out">Sign out</button></div></header>
+<section aria-label="Analytics">
+<div class="kpis" id="kpis"></div>
+<div class="charts" id="charts"></div>
+</section>
+<nav id="links" aria-label="Pages"></nav>
+<section id="soonBox"><h2>Deadlines ahead</h2><ul class="rows" id="soon"></ul></section>
+<section>
+<h2 id="tiles-h">All applications</h2>
+<div class="filters">
+<label class="q">Search<input id="q" type="search" placeholder="Name, person, answer, note"></label>
+<label>Status<select id="status"></select></label>
+<label>Type<select id="type"></select></label>
+<label>Referral<select id="referral"></select></label>
+<label>Order<select id="order"><option value="new">Newest submitted</option><option value="deadline">Next deadline</option><option value="name">Name</option></select></label>
+</div>
+<p class="mut count"><span id="count" role="status"></span> <button id="clear" hidden>Clear filters</button></p>
+<div class="tiles" id="tiles"></div>
+<button id="more" hidden>Show more</button>
+</section>
+<section><h2>History</h2><div id="history"></div><button id="older" hidden>Show older</button></section>
+</main>
+<input id="file" type="file" accept=".json,application/json" hidden aria-label="Data file">
+<noscript>This page needs JavaScript.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
